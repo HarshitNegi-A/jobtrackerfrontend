@@ -56,9 +56,18 @@ const Reminders = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post(`${API}/reminders`, form, {
-        headers: getAuthHeaders(),
-      });
+      // convert local time → UTC before sending
+      const localDate = new Date(form.remindAt);
+      const utcDate = new Date(
+        localDate.getTime() - localDate.getTimezoneOffset() * 60000
+      );
+
+      await axios.post(
+        `${API}/reminders`,
+        { ...form, remindAt: utcDate.toISOString() },
+        { headers: getAuthHeaders() }
+      );
+
       alert("Reminder added");
       setForm({ applicationId: "", note: "", remindAt: "" });
       fetchReminders();
@@ -210,7 +219,9 @@ const Reminders = () => {
                     </p>
                     <p className="text-sm text-gray-600 mt-1">
                       <strong className="text-gray-800">Remind At:</strong>{" "}
-                      {new Date(r.remindAt).toLocaleString()}
+                      {new Date(r.remindAt).toLocaleString("en-IN", {
+                        timeZone: "Asia/Kolkata",
+                      })}
                     </p>
                     <p className="text-sm text-gray-600 mt-1">
                       <strong className="text-gray-800">Status:</strong>{" "}
