@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const API = "http://myexpensetracker.info/api";
+const API = "https://myexpensetracker.info/api";
 
 const Companies = () => {
   const [companies, setCompanies] = useState([]);
