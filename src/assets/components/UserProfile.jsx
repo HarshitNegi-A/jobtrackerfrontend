@@ -14,7 +14,7 @@ const UserProfile = () => {
     const fetchProfile = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await axios.get("http://myexpensetracker.info/profile", {
+        const res = await axios.get("https://myexpensetracker.info/profile", {
           headers: { Authorization: `Bearer ${token}` },
         });
         setFormData(res.data);
@@ -33,7 +33,7 @@ const UserProfile = () => {
     e.preventDefault();
     try {
       const token = localStorage.getItem("token");
-      await axios.put("http://myexpensetracker.info/profile", formData, {
+      await axios.put("https://myexpensetracker.info/profile", formData, {
         headers: { Authorization: `Bearer ${token}` },
       });
       alert("Profile updated successfully!");
