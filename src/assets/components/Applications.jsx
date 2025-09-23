@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const API = "http://localhost:3000/api"; // adjust if different
+const API = "http://myexpensetracker.info/api"; // adjust if different
 
 const Applications = () => {
   const [apps, setApps] = useState([]);
