@@ -5,7 +5,7 @@ const API = "https://myexpensetracker.info/api"; // adjust if different
 
 const Reminders = () => {
   const [reminders, setReminders] = useState([]);
-  const [apps, setApps] = useState([]); // store applications
+  const [apps, setApps] = useState([]);
   const [form, setForm] = useState({
     applicationId: "",
     note: "",
@@ -56,15 +56,16 @@ const Reminders = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // convert local time → UTC before sending
-      const localDate = new Date(form.remindAt);
-      const utcDate = new Date(
-        localDate.getTime() - localDate.getTimezoneOffset() * 60000
-      );
+      if (!form.remindAt) throw new Error("Please select a date/time");
+
+      // Convert local datetime-local value → UTC ISO string
+      const utcIso = new Date(form.remindAt).toISOString();
+
+      console.log("Sending remindAt:", utcIso); // 🔍 Debugging log
 
       await axios.post(
         `${API}/reminders`,
-        { ...form, remindAt: utcDate.toISOString() },
+        { ...form, remindAt: utcIso },
         { headers: getAuthHeaders() }
       );
 
@@ -109,7 +110,7 @@ const Reminders = () => {
   // Find application details for a reminder
   const getAppInfo = (appId) => {
     const app = apps.find((a) => a.id === appId);
-    if (!app) return `App ID: ${appId}`;
+    if (!app) return { company: "Unknown", title: `App ID: ${appId}` };
 
     return {
       company: app.Company?.name || app.company || "Unknown Company",
