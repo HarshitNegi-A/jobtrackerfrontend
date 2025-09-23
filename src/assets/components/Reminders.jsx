@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 
-const API = "http://myexpensetracker.info/api"; // adjust if different
+const API = "https://myexpensetracker.info/api"; // adjust if different
 
 const Reminders = () => {
   const [reminders, setReminders] = useState([]);
