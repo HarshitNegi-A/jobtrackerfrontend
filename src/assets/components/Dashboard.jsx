@@ -14,7 +14,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const API = "http://myexpensetracker.info/api";
+const API = "https://myexpensetracker.info/api";
 
 const Dashboard = () => {
   const [statusData, setStatusData] = useState([]);
